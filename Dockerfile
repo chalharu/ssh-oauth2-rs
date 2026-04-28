@@ -1,4 +1,4 @@
-FROM alpine:3.17.2
+FROM alpine:3.17.2@sha256:ff6bdca1701f3a8a67e328815ff2346b0e4067d32ec36b7992c1fdc001dc8517
 
 RUN apk --no-cache add linux-pam-dev libqrencode-dev gcc libc-dev openssl-dev curl git
 RUN curl https://sh.rustup.rs -sSf | sh -s -- -y
@@ -21,7 +21,7 @@ COPY . .
 RUN cargo build --release --config net.git-fetch-with-cli=true && \
     strip target/release/libpam_oauth2_df.so
 
-FROM alpine:3.17.2
+FROM alpine:3.17.2@sha256:ff6bdca1701f3a8a67e328815ff2346b0e4067d32ec36b7992c1fdc001dc8517
 
 RUN apk --no-cache add openssh-server openssh-server-pam sed linux-pam libqrencode libssl3 libgcc && \
   function add_sshd_config() { \
